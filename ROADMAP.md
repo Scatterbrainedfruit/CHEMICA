@@ -1,22 +1,28 @@
-# CHEMICA development roadmap
+# CHEMICA — roadmap
 
-## v0.5.0 — Construction and interface reliability
-- Repair installed-machine rotation and make port orientation visible.
-- Remove stale commissioning objectives from sandbox mode.
-- Split fluid pipes from solid-material conveyors.
-- Add explicit material selection so parallel routes of different materials can be built without ambiguous inference.
-- Retain v0.4 saves.
+## v0.6.0 — Process control and utilities (current)
 
-## v0.6 — Chemistry and process controls
-- Track mixture composition and product purity rather than only bulk mass.
-- Add simple stoichiometric reaction recipes and yield calculations.
-- Introduce temperature, pressure and flow controls for more equipment, with readable cause-and-effect feedback.
-- Add process trend charts and basic alarms.
+- Approximate temperature and pressure model with line-length effects.
+- Inline isolation valves that split and reconnect local network sections.
+- Pressure sensors, adjustable alarm thresholds and event logging.
+- Automatic on/off pressure controllers for adjacent booster pumps.
+- Process heaters and coolers with adjustable setpoints.
+- Adjustable site grid import limit and power sharing.
+- Rotation control repaired: rotate the selected installed machine directly, with directional ports and connection checks updated immediately.
 
-## v0.7 — Factory operations
-- Maintenance schedules, spare parts and equipment reliability.
-- Employees, shifts and operating costs.
-- More contract types, market demand and research unlocks.
+## v0.7 — Business depth and larger sites
 
-## Later
-- Larger sites, more production chains, configurable scenarios and deeper optional simulation layers.
+- Expand product markets, suppliers and customer contracts.
+- Introduce maintenance scheduling and more detailed equipment condition.
+- Add additional storage and freight options.
+- Begin multi-department/site planning and further process chains.
+
+## Later engineering depth
+
+- More detailed controller modes (including PID-style control), sensor placement and alarm priorities.
+- Segment-by-segment pressure loss and more detailed pump curves.
+- Cable routing, transformers, on-site generation and demand management.
+- More rigorous heat balances, cooling-water loops and energy recovery.
+- Composition-aware process models and quality-based dispatch requirements.
+
+The roadmap is directional. Calculations remain game abstractions rather than validated engineering design tools.

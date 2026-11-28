@@ -1,21 +1,32 @@
-# CHEMICA: Industrial Works — v0.5.0
+# CHEMICA — Industrial Works v0.6.0
 
-A single-file browser factory-management prototype. Open `index.html` in a modern desktop browser, or publish the folder using GitHub Pages.
+A browser-based, tile-based chemical factory management prototype. This is an educational management-game model; its process calculations are simplified and are not suitable for real plant design.
 
-## v0.5 changes
-- **Rotation repair:** select a ported machine in Inspect mode and use its Rotate 90° button, or press `R`. The simulation must be paused. The machine's directional port marker, port connections and inspector orientation update together. Installed machines can be reoriented at any time while paused.
-- **Clean sandbox mode:** after choosing Continue in sandbox, the customer contract is replaced by an open-ended sandbox status. Contract progress and the commissioning checklist are hidden; no previous contract objective remains on the checklist.
-- **Separate construction tools:** Pipes carry liquids and wastewater; Conveyors carry solids and packaged goods. They have distinct visual treatments.
-- **Explicit material selection:** choose a route material before building. This removes ambiguous auto-detection when laying adjacent/parallel runs of different materials. Each material remains on its own network and cannot cross-contaminate another.
-- Existing v0.4 browser saves are retained and migrated automatically.
+## Run locally
+
+Open `index.html` in a modern browser. The game saves locally in that browser using localStorage. Use **New site** to start a fresh factory.
+
+## v0.6 additions
+
+- **Rotation fix:** the selected directional machine is rotated directly from its inspector or with `R`; the placement rotation button remains for newly placed machinery. Rotation updates the directional ports and connection checks and is no longer blocked by the simulation running.
+- **Pressure model:** pressure falls with line length and rises with active booster pumps; flow capacity includes a simple line-resistance factor.
+- **Inline isolation valves:** place a valve directly on a pipe or conveyor tile. Closing it separates the connected network into isolated sections; reopening it reconnects them. Demolishing a valve removes only the valve, not the underlying line.
+- **Pressure sensors and alarms:** adjustable high-pressure alarm threshold, live pressure/flow readouts and alarm events in the site log.
+- **Automatic pressure controllers:** an adjustable setpoint starts/stops booster pumps with hysteresis to avoid rapid switching.
+- **Heating and cooling utilities:** process heaters and coolers gradually change the temperature of adjacent fluid networks. Evaporator performance and estimated thermal duty respond to feed temperature.
+- **Grid import management:** adjust the site grid limit between 40 and 120 kW at the substation; insufficient power is shared proportionally through the simplified power factor.
+- Existing three production chains, separate pipe/conveyor materials, contracts, sandbox operation, storage, road dispatch and autosave are retained.
 
 ## Controls
-- Space: pause/resume
-- 1× / 2× / 4×: simulation speed
-- Mouse wheel or +/-: zoom
-- R: rotate selected machine in Inspect mode, otherwise rotate placement orientation
-- B: select Pipes; C: select Conveyors
-- Right-click: demolish a player-built tile
 
-## Notes
-CHEMICA is a simplified management/learning game. Its process models are approximations for gameplay, not real-world process-design or operating instructions.
+- Click a construction tool, then click or drag on the site grid to build.
+- Select **Inspect** and click a machine to see its connections and controls.
+- Press `R` to rotate the selected directional machine. If no rotatable machine is selected, `R` rotates the next machine to be placed.
+- Use the **Rotate placement** button to set the orientation for future machines.
+- Space pauses/resumes; use the speed controls for 1×, 2× and 4×.
+- Mouse wheel or zoom buttons change the board zoom.
+- Right-click a player-built tile to demolish it. If it contains an inline valve, the first demolition removes the valve only.
+
+## Notes and limitations
+
+Pressure, flow, heat duty, temperature mixing, alarms and automatic control are deliberately simplified. The simulation does not model detailed fluid dynamics, pipe friction correlations, phase equilibrium, electrical cable networks or validated process safety. Closed valves isolate at the tile level. Controller logic is a basic on/off controller with hysteresis, not a PID controller.
